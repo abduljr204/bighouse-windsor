@@ -18,7 +18,7 @@
     else if(!sessionStorage.getItem('bh-intro'))d.classList.add('intro');
   }catch(e){}
   // safety net: never leave the intro covering the page
-  setTimeout(function(){d.classList.remove('intro')},5200);
+  window.__bhT=setTimeout(function(){d.classList.remove('intro')},5200);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

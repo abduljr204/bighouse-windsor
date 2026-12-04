@@ -340,7 +340,11 @@
     $('.intro-skip').addEventListener('click', skip);
     document.addEventListener('keydown', function onk(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { skip(); } document.removeEventListener('keydown', onk); });
 
-    function go(tex) { drawWall(tex); render(); wrap.classList.add('ready'); tl.play(); }
+    function go(tex) {
+      clearTimeout(window.__bhT);                         // the intro is running: hand the safety net to the timeline
+      window.__bhT = setTimeout(function () { if (tl.progress() < 1) tl.progress(1); }, 4500);
+      drawWall(tex); render(); wrap.classList.add('ready'); tl.play();
+    }
     var img = new Image(), done = false;
     var fire = function () { if (done) return; done = true; go(img.naturalWidth ? img : null); };
     img.onload = fire; img.onerror = fire; img.src = 'img/drywall.webp';
